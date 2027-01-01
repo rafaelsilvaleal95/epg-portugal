@@ -1,0 +1,6 @@
+public/
+__pycache__/
+*.pyc
+*.m3u
+*.m3u8
+.env
