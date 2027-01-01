@@ -10,7 +10,7 @@ Fontes configuradas para teste: EPGShare01 Portugal, FreeEPG Portugal, espelho P
 
 ## Ativar a publicação no GitHub
 
-O repositório já contém o código e a workflow. Por segurança, a primeira execução testa as fontes e o gerador, mas **não publica os dados**. A workflow nos pushes à branch main testa a recolha; o resultado fica apenas no runner temporário. Confirma os resultados em **Actions**.
+O repositório já contém o código e a workflow. Por segurança, a primeira execução testa as fontes e o gerador, mas **não publica os dados**. A workflow nos pushes à branch main testa a recolha; os dados de programação ficam apenas no runner temporário e publica-se um painel agregado de estado quando o GitHub Pages está configurado. Confirma os resultados em **Actions**.
 
 1. Confirma a autorização de recolha automatizada e de republicação pública dos dados das fontes habilitadas em `sources.json`. Desativa qualquer fonte que não permita essa utilização.
 2. Configura **Settings → Pages → Build and deployment → Source → GitHub Actions**.
@@ -23,7 +23,7 @@ O repositório já contém o código e a workflow. Por segurança, a primeira ex
 
 Com a publicação habilitada, a workflow corre aproximadamente a cada seis horas, às :17 (UTC), e pode correr manualmente. Os agendamentos podem sofrer atrasos. O GitHub pode desativar workflows agendadas em repositórios públicos sem atividade por 60 dias; verifica a data do painel periodicamente e reativa em Actions se necessário. Documentação: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
 
-O script tenta cada fonte independentemente, escolhe por canal a programação que cobre mais tempo nas próximas 24 horas, elimina duplicados e rejeita entradas com horários inválidos, sem títulos ou expiradas. Em caso de empate, prefere dados novos e depois a ordem das fontes. O último EPG publicado é uma fonte de backup apenas se ainda tiver programas válidos; se não houver nenhuma fonte externa utilizável ou menos de 15 canais válidos, a publicação falha de propósito, deixando a versão anterior online. O painel indica a data e o estado da última geração bem-sucedida, não uma monitorização contínua. Quando a publicação está desativada, o agendamento só executa os testes unitários. A versão anterior não inventa programação e expirará se nenhuma fonte voltar a funcionar.
+O script tenta cada fonte independentemente, escolhe por canal a programação que cobre mais tempo nas próximas 24 horas, elimina duplicados e rejeita entradas com horários inválidos, sem títulos ou expiradas. Em caso de empate, prefere dados novos e depois a ordem das fontes. O último EPG publicado é uma fonte de backup apenas se ainda tiver programas válidos; se não houver nenhuma fonte externa utilizável ou menos de 15 canais válidos, a publicação falha de propósito, deixando a versão anterior online. O painel indica a data e o estado da última geração bem-sucedida, não uma monitorização contínua. Quando a publicação do XMLTV está desativada, o agendamento valida as fontes e publica apenas o painel agregado de estado, sem disponibilizar horários, títulos ou descrições de programas. A versão anterior não inventa programação e expirará se nenhuma fonte voltar a funcionar.
 
 ## Correspondência de canais
 
