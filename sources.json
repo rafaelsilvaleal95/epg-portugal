@@ -1,0 +1,23 @@
+{
+  "history_hours": 24,
+  "future_days": 7,
+  "minimum_channels": 15,
+  "sources": [
+    {"name": "EPGShare01 Portugal", "url": "https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz", "enabled": true},
+    {"name": "MEO (M3U Edit)", "url": "https://m3u-edit.com/epg-source.php?file=portugal_meo.pt.xml", "enabled": true},
+    {"name": "NOS (M3U Edit)", "url": "https://m3u-edit.com/epg-source.php?file=portugal_nostv.pt.xml", "enabled": true}
+  ],
+  "aliases": {
+    "rtp 1": "rtp1",
+    "rtp 2": "rtp2",
+    "sic noticias": "sicnoticias",
+    "sport tv 1": "sporttv1",
+    "sport tv 2": "sporttv2",
+    "sport tv 3": "sporttv3",
+    "sport tv 4": "sporttv4",
+    "sport tv 5": "sporttv5",
+    "sport tv 6": "sporttv6",
+    "sport tv 7": "sporttv7"
+  },
+  "id_overrides": {}
+}
