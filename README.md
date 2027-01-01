@@ -6,7 +6,7 @@ Projeto de guia de programação XMLTV, sem qualquer stream, conta IPTV, playlis
 
 GitHub Pages gratuito num repositório público significa que o guia e o código estarão acessíveis a qualquer pessoa. Confirma que as fontes permitem a recolha automatizada e a republicação dos metadados antes de ativar a publicação pública. Caso contrário, desativa essas fontes em `sources.json` e utiliza fontes autorizadas ou um servidor privado. Nunca carregues a tua playlist particular no GitHub: pode conter credenciais. O projeto não necessita dela.
 
-Fontes configuradas para teste: EPGShare01 Portugal; guias MEO e NOS disponibilizados por M3U Edit. Os dois últimos dependem do mesmo alojamento. São fontes externas, sem garantia de continuidade, e os termos de redistribuição e o funcionamento dos downloads precisam de ser confirmados. Os URLs constavam dos catálogos públicos na preparação do projeto; não foi possível fazer um teste HTTP de ponta a ponta neste ambiente.
+Fontes configuradas para teste: EPGShare01 Portugal, FreeEPG Portugal, espelho PT1 do M3U Edit e guias MEO/NOS do M3U Edit. O espelho PT1 pode usar a mesma origem de dados que o EPGShare01 e os três endereços M3U Edit partilham o mesmo alojamento. Não há garantia de continuidade. No teste de 1 de janeiro de 2027, a combinação produziu 198 canais e 23 824 programas; os guias MEO/NOS não devolveram programação válida nas próximas 24 horas. O teste não publicou o guia. A permissão de republicação pública não foi confirmada; FreeEPG disponibiliza o feed para utilização em players, mas a sua página legal exige consentimento para redistribuição fora dos limites legais. Consulta https://free-epg.de/impressum antes de ativar a publicação.
 
 ## Ativar a publicação no GitHub
 
