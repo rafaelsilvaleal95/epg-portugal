@@ -1,0 +1,49 @@
+name: Atualizar EPG Portugal
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: epg-pages
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Testar gerador
+        run: python3 -m unittest discover -s tests -v
+      - name: Testar fontes reais (sem publicação)
+        if: vars.EPG_PUBLICATION_ENABLED != 'true' && github.event_name != 'schedule'
+        run: python3 generate.py --output /tmp/epg-validation
+  publish:
+    if: vars.EPG_PUBLICATION_ENABLED == 'true'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Recolher e validar programação
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: python3 generate.py --previous-url "${PAGES_URL%/}/epg.xml.gz"
+      - name: Preparar publicação
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
